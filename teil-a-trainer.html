@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teil-A-Trainer · Fit in – Mathe-Abitur</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>#text{font-size:1.08rem}.katex{font-size:1.1em}</style></head>
+<body>
+<header><h1>Teil-A-Trainer (ohne Hilfsmittel)</h1><p><a href="index.html">← Übersicht</a> · Fit in – Mathe-Abitur · Ulrich Schmalz, StD</p></header>
+<main>
+<div class="karte">
+<div class="zeile"><label for="gebiet">Sachgebiet</label>
+<select id="gebiet"><option value="alle">gemischt</option><option value="ana">Analysis</option><option value="geo">Analytische Geometrie</option><option value="sto">Stochastik</option></select>
+<label for="niveau">Niveau</label><select id="niveau"><option value="bf">Basisfach</option><option value="lf">Leistungsfach</option></select>
+<button id="neu">Neue Aufgabe</button></div>
+<p class="hinweis">Rechne auf Papier, ohne Taschenrechner. Gib das Ergebnis als Zahl oder Bruch ein (z. B. <span class="mono">-3</span>, <span class="mono">2,5</span> oder <span class="mono">5/72</span>). Formelsatz mit KaTeX (LaTeX-Syntax).</p>
+</div>
+<div class="karte">
+<div><span class="tag" id="tag">–</span></div>
+<h2 id="titel">Klicke auf „Neue Aufgabe“.</h2>
+<div id="text"></div>
+<div class="zeile"><input type="text" id="antwort" placeholder="Ergebnis" aria-label="Ergebnis"><button id="pruefen">Prüfen</button><button class="sek" id="zeigen">Lösungsweg</button></div>
+<div id="rueck"></div><div id="loesung"></div>
+</div>
+<div class="karte"><h2>Bilanz dieser Sitzung</h2><p id="bilanz">0 von 0 richtig</p></div>
+</main>
+<footer>Fit in – Mathe-Abitur · Ulrich Schmalz, StD</footer>
+<script>
+const R=String.raw;
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const rz=(a,b)=>{let x=0;while(x===0)x=r(a,b);return x};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const dz=x=>String(x).replace(".","{,}");
+function ggT(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
+function bruch(z,n){const g=ggT(z,n);z/=g;n/=g;if(n<0){z=-z;n=-n}return n===1?""+z:R`\tfrac{${z}}{${n}}`}
+function binom(n,k){let x=1;for(let i=1;i<=k;i++)x=x*(n-k+i)/i;return Math.round(x)}
+// Polynom-/Termdarstellung: [[Koeffizient,"x^{3}"],...]
+function poly(t){let s="";for(const [a,v] of t){if(a===0)continue;let c=Math.abs(a);let k=(c===1&&v!=="")?"":String(c);
+ s+=(s===""?(a<0?"-":""):(a<0?" - ":" + "))+k+v}return s===""?"0":s}
+const sg=v=>v<0?" - "+(-v):" + "+v;
+const vek=a=>R`\begin{pmatrix}${a[0]}\\${a[1]}\\${a[2]}\end{pmatrix}`;
+const A={ana:[],geo:[],sto:[]};
+// ---------- Analysis ----------
+A.ana.push(()=>{const a=rz(-3,3),b=rz(-4,4),c=r(-5,5),x0=r(-2,2);const w=3*a*x0*x0+2*b*x0+c;
+ return{t:"Ableitung an einer Stelle",q:R`Gegeben ist \(f(x)=${poly([[a,"x^3"],[b,"x^2"],[c,"x"]])}\). Berechne \(f'(${x0})\).`,
+ w,l:R`\(f'(x)=${poly([[3*a,"x^2"],[2*b,"x"],[c,""]])}\), also \(f'(${x0})=${w}\).`}});
+A.ana.push(()=>{const k=pick([1,2,3]),a=rz(-4,4);const ex=k===1?"x":k+"x";
+ return{t:"Ableitung der e-Funktion",q:R`Gegeben ist \(f(x)=${poly([[a,""]]).replace(/^(-?)1$/,"$1")}${Math.abs(a)===1?"":R`\,`}e^{${ex}}+x^2\). Berechne \(f'(0)\).`,
+ w:a*k,l:R`Kettenregel: \(f'(x)=${a*k}\,e^{${ex}}+2x\); \(f'(0)=${a*k}\cdot e^0+0=${a*k}\).`}});
+A.ana.push(()=>{const b=pick([1,2,3]),m=rz(-3,3),c=r(-4,4);const w=m*b**3+c*b;
+ return{t:"Bestimmtes Integral",q:R`Berechne \(\displaystyle\int_0^{${b}}\left(${poly([[3*m,"x^2"],[c,""]])}\right)\mathrm{d}x\).`,
+ w,l:R`Stammfunktion \(F(x)=${poly([[m,"x^3"],[c,"x"]])}\); \(F(${b})-F(0)=${w}\).`}});
+A.ana.push(()=>{const x0=rz(-3,3),c=r(-5,5);const y0=x0*x0+c;
+ return{t:"Tangente",q:R`Die Tangente an den Graphen von \(f(x)=${poly([[1,"x^2"],[c,""]])}\) im Punkt mit \(x=${x0}\) schneidet die \(y\)-Achse. Bestimme den \(y\)-Achsenabschnitt.`,
+ w:c-x0*x0,l:R`\(f'(x)=2x\Rightarrow m=${2*x0}\); \(P(${x0}\,|\,${y0})\); \(t(x)=${2*x0}\,(x${sg(-x0)})${sg(y0)}=${poly([[2*x0,"x"],[c-x0*x0,""]])}\). Achsenabschnitt: \(${c-x0*x0}\).`}});
+A.ana.push(()=>{const p=r(1,6),q=r(-6,-1);
+ return{t:"Nullstellen (Satz vom Nullprodukt)",q:R`Bestimme die größte Nullstelle von \(f(x)=${poly([[1,"x^3"],[-(p+q),"x^2"],[p*q,"x"]])}\).`,
+ w:Math.max(p,q,0),l:R`\(f(x)=x\left(${poly([[1,"x^2"],[-(p+q),"x"],[p*q,""]])}\right)=x\,(x${sg(-p)})(x${sg(-q)})\). Nullstellen \(0;\ ${p};\ ${q}\) \(\Rightarrow\) größte: \(${Math.max(p,q,0)}\).`}});
+A.ana.push(()=>{const k=pick([2,3,4]);
+ return{t:"Exponentialgleichung",q:R`Löse \(e^{2x}-${k}\,e^{x}=0\). Gib den Wert von \(e^x\) der Lösung an.`,
+ w:k,l:R`\(e^x\,(e^x-${k})=0\); wegen \(e^x>0\) folgt \(e^x=${k}\), also \(x=\ln ${k}\).`}});
+A.ana.push(()=>{const a=rz(1,4),x0=r(-2,2);
+ return{t:"Extremstelle",q:R`Gegeben ist \(f(x)=${poly([[a,"x^2"],[-2*a*x0,"x"],[1,""]])}\). An welcher Stelle hat \(f\) ihr Minimum?`,
+ w:x0,l:R`\(f'(x)=${poly([[2*a,"x"],[-2*a*x0,""]])}=0\Rightarrow x=${x0}\); \(f''(x)=${2*a}>0\Rightarrow\) Minimum.`}});
+A.ana.push(()=>{const k=pick([2,3,4]);return{t:"Stammfunktion mit Bedingung",lf:true,
+ q:R`\(F\) ist diejenige Stammfunktion von \(f(x)=${k}\,e^{${k}x}\), für die \(F(0)=5\) gilt. Sie hat die Form \(F(x)=e^{${k}x}+C\). Bestimme \(C\).`,
+ w:4,l:R`\(F(0)=e^0+C=1+C=5\Rightarrow C=4\).`}});
+A.ana.push(()=>{const a=pick([1,2,3]);return{t:"Integral als Flächenbilanz",lf:true,
+ q:R`Berechne \(\displaystyle\int_{-${a}}^{${a}}\left(x^3-3x\right)\mathrm{d}x\) und begründe dein Ergebnis mit einer Symmetrieüberlegung.`,
+ w:0,l:R`Der Integrand ist ungerade, d. h. \(f(-x)=-f(x)\) (punktsymmetrisch zum Ursprung), das Intervall ist symmetrisch: Bilanz \(0\).`}});
+// ---------- Geometrie ----------
+A.geo.push(()=>{const u=[r(-4,4),r(-4,4),r(-4,4)],v=[r(-4,4),r(-4,4),r(-4,4)];const s=u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
+ return{t:"Skalarprodukt",q:R`Berechne das Skalarprodukt \(\vec a\cdot\vec b\) mit \(\vec a=${vek(u)}\) und \(\vec b=${vek(v)}\).`,
+ w:s,l:R`\(\vec a\cdot\vec b=${u.map((x,i)=>`(${x})\\cdot(${v[i]})`).join("+")}=${s}\)${s===0?R`\(\;\Rightarrow\) orthogonal`:""}`}});
+A.geo.push(()=>{const t=pick([[1,2,2,3],[2,3,6,7],[2,6,9,11],[4,4,7,9],[1,4,8,9]]),k=pick([1,2]);
+ const v=t.slice(0,3).map(x=>x*k*pick([1,-1]));
+ return{t:"Betrag eines Vektors",q:R`Berechne die Länge des Vektors \(\vec v=${vek(v)}\).`,
+ w:t[3]*k,l:R`\(|\vec v|=\sqrt{${v.map(x=>x<0?`(${x})^2`:`${x}^2`).join("+")}}=\sqrt{${(t[3]*k)**2}}=${t[3]*k}\)`}});
+A.geo.push(function g(){const a=rz(1,4),c=r(-3,3),b=rz(1,3);const z=-(a*2+c);if(z%b!==0)return g();const t=z/b;
+ return{t:"Orthogonalität",q:R`Für welches \(t\) sind \(\vec u=${vek([a,b,c])}\) und \(\vec v=${vek([2,"t",1])}\) orthogonal?`,
+ w:t,l:R`\(\vec u\cdot\vec v=${2*a}+${b}t${sg(c)}=0\Rightarrow t=${t}\)`}});
+A.geo.push(()=>{const n=pick([[1,2,2,3],[2,1,2,3],[2,2,1,3],[2,3,6,7]]);const P=[r(-3,3),r(-3,3),r(-3,3)];
+ const s=n[0]*P[0]+n[1]*P[1]+n[2]*P[2];const k=r(1,3);const d=s-k*n[3];
+ return{t:"Abstand Punkt – Ebene",q:R`Bestimme den Abstand des Punktes \(P(${P.join(R`\,|\,`)})\) von der Ebene \(E\colon ${poly([[n[0],"x_1"],[n[1],"x_2"],[n[2],"x_3"]])}=${d}\).`,
+ w:k,l:R`\(d(P,E)=\dfrac{|${n[0]}\cdot(${P[0]})+${n[1]}\cdot(${P[1]})+${n[2]}\cdot(${P[2]})-(${d})|}{\sqrt{${n[0]}^2+${n[1]}^2+${n[2]}^2}}=\dfrac{${s-d}}{${n[3]}}=${k}\)`}});
+A.geo.push(()=>{const n=[r(-3,3),r(-3,3),rz(1,3)],x=r(-3,3),y=r(-3,3),z=r(-3,3);const d=n[0]*x+n[1]*y+n[2]*z;
+ return{t:"Punktprobe mit Parameter",q:R`Die Ebene \(E\colon ${poly([[n[0],"x_1"],[n[1],"x_2"],[n[2],"x_3"]])}=${d}\) enthält den Punkt \(P(${x}\,|\,${y}\,|\,a)\). Bestimme \(a\).`,
+ w:z,l:R`\(${n[0]}\cdot(${x})+${n[1]}\cdot(${y})+${n[2]}a=${d}\Rightarrow ${n[2]}a=${d-n[0]*x-n[1]*y}\Rightarrow a=${z}\)`}});
+A.geo.push(function g(){const a=[r(-3,3),r(-3,3),r(-3,3)],b=[r(-3,3),r(-3,3),r(-3,3)];const m=a.map((x,i)=>x+b[i]);if(m.some(x=>x%2))return g();
+ return{t:"Mittelpunkt einer Strecke",q:R`Gib die \(x_2\)-Koordinate des Mittelpunkts \(M\) der Strecke \(\overline{AB}\) mit \(A(${a.join(R`\,|\,`)})\) und \(B(${b.join(R`\,|\,`)})\) an.`,
+ w:m[1]/2,l:R`\(\vec m=\tfrac12(\vec a+\vec b)\Rightarrow M(${m.map(x=>x/2).join(R`\,|\,`)})\)`}});
+// ---------- Stochastik ----------
+A.sto.push(()=>{const n=pick([10,20,25,50,100]),p=pick([0.1,0.2,0.25,0.5,0.4]);
+ return{t:"Erwartungswert",q:R`\(X\) ist binomialverteilt mit \(n=${n}\) und \(p=${dz(p)}\). Berechne \(E(X)\).`,
+ w:n*p,l:R`\(E(X)=n\cdot p=${n}\cdot${dz(p)}=${dz(n*p)}\)`}});
+A.sto.push(()=>{const k=pick([1,2]);const z=binom(3,k)*5**(3-k);
+ return{t:"Binomialwahrscheinlichkeit",q:R`Ein fairer Würfel wird dreimal geworfen. Berechne die Wahrscheinlichkeit, genau ${k}-mal eine Sechs zu werfen.`,
+ w:z/216,l:R`\(P=\binom{3}{${k}}\left(\tfrac16\right)^{${k}}\left(\tfrac56\right)^{${3-k}}=\dfrac{${binom(3,k)}\cdot${5**(3-k)}}{216}=${bruch(z,216)}\)`}});
+A.sto.push(()=>{const n=pick([3,4,5]);
+ return{t:"Gegenereignis",q:R`Eine faire Münze wird ${n}-mal geworfen. Wie groß ist die Wahrscheinlichkeit für mindestens einmal „Zahl“?`,
+ w:1-1/2**n,l:R`\(P(X\geq1)=1-P(X=0)=1-\left(\tfrac12\right)^{${n}}=${bruch(2**n-1,2**n)}\)`}});
+A.sto.push(()=>{const a=pick([0.2,0.3,0.4,0.6]),b=pick([0.5,0.25,0.75]);const e=Math.round(a*b*1e6)/1e6;
+ return{t:"Pfadregel",q:R`Es gilt \(P(A)=${dz(a)}\) und \(P_A(B)=${dz(b)}\). Berechne \(P(A\cap B)\).`,
+ w:e,l:R`\(P(A\cap B)=P(A)\cdot P_A(B)=${dz(a)}\cdot${dz(b)}=${dz(e)}\)`}});
+A.sto.push(()=>{const n=pick([16,36,100]);return{t:"Standardabweichung",
+ q:R`\(X\) ist binomialverteilt mit \(n=${n}\) und \(p=0{,}5\). Berechne \(\sigma\).`,w:Math.sqrt(n)/2,
+ l:R`\(\sigma=\sqrt{n\,p\,(1-p)}=\sqrt{${n}\cdot0{,}25}=${dz(Math.sqrt(n)/2)}\)`}});
+A.sto.push(()=>{const a=pick([1,2,3]);const v=[0,a,2*a],p=[0.2,0.5,0.3];const e=Math.round((a*0.5+2*a*0.3)*1e6)/1e6;
+ return{t:"Erwartungswert einer Zufallsgröße",q:R`Die Zufallsgröße \(X\) nimmt die Werte \(${v.join(";\\ ")}\) mit den Wahrscheinlichkeiten \(0{,}2;\ 0{,}5;\ 0{,}3\) an. Berechne \(E(X)\).`,
+ w:e,l:R`\(E(X)=${v.map((x,i)=>x+"\\cdot"+dz(p[i])).join("+")}=${dz(e)}\)`}});
+// ---------- Steuerung ----------
+let akt=null,n=0,ok=0;
+function tex(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}
+function neu(){const g=document.getElementById("gebiet").value;const geb=g==="alle"?pick(["ana","ana","geo","sto"]):g;
+ const niv=document.getElementById("niveau").value;let a,tries=0;do{a=pick(A[geb])();tries++}while(a.lf&&niv==="bf"&&tries<20);
+ akt=a;document.getElementById("tag").textContent={ana:"Analysis",geo:"Analytische Geometrie",sto:"Stochastik"}[geb]+(a.lf?" · LF":"");
+ document.getElementById("titel").textContent=a.t;const t=document.getElementById("text");t.innerHTML=a.q;tex(t);
+ ["rueck","loesung"].forEach(i=>document.getElementById(i).innerHTML="");const e=document.getElementById("antwort");e.value="";e.focus()}
+function lese(s){s=s.trim().replace(",",".").replace("−","-");if(s.includes("/")){const[p,q]=s.split("/").map(Number);return p/q}return Number(s)}
+document.getElementById("neu").onclick=neu;
+document.getElementById("pruefen").onclick=()=>{if(!akt)return;const raw=document.getElementById("antwort").value;if(raw.trim()==="")return;const v=lese(raw);n++;
+ const rt=Math.abs(v-akt.w)<1e-6;if(rt)ok++;document.getElementById("rueck").innerHTML=rt?'<p class="ok">Richtig!</p>':'<p class="fehler">Noch nicht – prüfe deinen Ansatz oder öffne den Lösungsweg.</p>';
+ document.getElementById("bilanz").textContent=`${ok} von ${n} richtig`};
+document.getElementById("zeigen").onclick=()=>{if(!akt)return;const l=document.getElementById("loesung");l.innerHTML='<div class="loesung">'+akt.l+'</div>';tex(l)};
+document.getElementById("antwort").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("pruefen").click()});
+window.addEventListener("load",neu);
+</script>
+</body></html>

@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper,ngerman]{scrartcl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=22mm,right=22mm,top=24mm,bottom=24mm,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tabularx,booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pifont}
+\usepackage{qrcode}
+\usepackage{xurl}
+\usepackage[hidelinks,pdfauthor={Ulrich Schmalz, StD}]{hyperref}
+\usepackage{scrlayer-scrpage}
+\usepackage{needspace}
+
+\definecolor{blau}{HTML}{1F4E79}
+\definecolor{hell}{HTML}{EAF1F8}
+\definecolor{orange}{HTML}{A14B00}
+\definecolor{horange}{HTML}{FDF0E6}
+\definecolor{gruen}{HTML}{2E7D32}
+\definecolor{hgruen}{HTML}{EEF6EE}
+\definecolor{grau}{HTML}{555555}
+\definecolor{rand}{HTML}{C9D4E2}
+\definecolor{hgelb}{HTML}{FFF8E1}
+
+\setkomafont{disposition}{\sffamily\bfseries\color{blau}}
+\setkomafont{section}{\Large\sffamily\bfseries\color{blau}}
+\setkomafont{subsection}{\large\sffamily\bfseries\color{blau}}
+\setkomafont{subsubsection}{\normalsize\sffamily\bfseries}
+\renewcommand*{\sectionformat}{\thesection\enskip·\enskip}
+\renewcommand*{\subsectionformat}{}
+\setcounter{secnumdepth}{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.4em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\footnotesize\sffamily\color{grau}}
+\KOMAoptions{headsepline=0.6pt,footsepline=0.6pt}
+\addtokomafont{headsepline}{\color{blau}}
+\addtokomafont{footsepline}{\color{blau}}
+
+\newcommand{\autor}{Ulrich Schmalz, StD}
+\newcommand{\BE}{\,BE}
+
+\newtcolorbox{kbox}[3][]{enhanced,breakable,colback=#2,colframe=#3,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=7pt,right=7pt,top=4pt,bottom=4pt,fonttitle=\sffamily\bfseries\small,coltitle=#3,colbacktitle=#2,
+  title={#1},attach title to upper={\par\smallskip},before skip=6pt,after skip=8pt,fontupper=\small}
+\newenvironment{kernw}{\begin{kbox}[Kernwissen]{hell}{blau}}{\end{kbox}}
+\newenvironment{abi}{\begin{kbox}[Abiturtypisch]{gray!6}{grau}}{\end{kbox}}
+\newenvironment{lfbox}[1][Leistungsfach – zusätzlich bzw. vertieft]{\begin{kbox}[#1]{horange}{orange}}{\end{kbox}}
+\newenvironment{fallen}{\begin{kbox}[Fallen]{hgruen}{gruen}}{\end{kbox}}
+\newenvironment{infobox}[1]{\begin{kbox}[#1]{hell}{blau}}{\end{kbox}}
+\newenvironment{tipbox}[1]{\begin{kbox}[#1]{hgruen}{gruen}}{\end{kbox}}
+\newenvironment{warnbox}[1]{\begin{kbox}[#1]{hgelb}{orange}}{\end{kbox}}
+\newtcolorbox{loesung}[1]{enhanced,colback=hgruen,colframe=gruen,boxrule=0pt,leftrule=3pt,arc=0pt,left=7pt,right=7pt,top=4pt,bottom=4pt,fonttitle=\sffamily\bfseries\small,coltitle=gruen,colbacktitle=hgruen,title={#1},attach title to upper={\par\smallskip},before skip=6pt,after skip=8pt,fontupper=\small}
+
+% QR-Zelle: {Farbe}{Art}{Titel}{URL}{Hinweis}{Kurzanzeige}
+\newcommand{\qrcell}[6]{%
+  \begin{minipage}[c]{0.47\linewidth}
+  \begin{minipage}[c]{2.35cm}\qrcode[height=2.2cm,level=M]{#4}\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr\linewidth-2.6cm}\raggedright\sffamily\footnotesize
+   {\color{#1}\bfseries\scriptsize #2}\\[1pt]{\bfseries #3}\\[1pt]{\scriptsize #5}\\[1pt]{\tiny\color{grau}#6}
+  \end{minipage}\end{minipage}}
+\newenvironment{qrfeld}{\par\smallskip\begin{tcolorbox}[enhanced,colback=white,colframe=rand,boxrule=0.6pt,arc=1pt,left=4pt,right=4pt,top=4pt,bottom=4pt,before skip=4pt,after skip=10pt]}{\end{tcolorbox}}
+
+\newcommand{\linien}[1]{\par\foreach \i in {1,...,#1}{\vspace{5mm}\noindent{\color{rand}\rule{\linewidth}{0.4pt}}\par}}
+\newcommand{\kleeblatt}{\begin{tikzpicture}[scale=0.42]
+  \fill[gruen] (-0.55,0) circle (0.5); \fill[gruen] (0.55,0) circle (0.5);
+  \fill[gruen] (0,0.55) circle (0.5); \fill[gruen] (0,-0.55) circle (0.5);
+  \fill[green!60!lime] (0,0) circle (0.22); \draw[gruen,line width=2pt] (0,-0.3) .. controls (0.3,-1.0) .. (0.6,-1.5);
+  \end{tikzpicture}}
+\newcommand{\kaestchen}{$\square$}

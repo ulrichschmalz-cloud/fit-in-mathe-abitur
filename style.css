@@ -1,0 +1,31 @@
+:root{--blau:#1f4e79;--hell:#eaf1f8;--gruen:#2e7d32;--rot:#c62828;--grau:#555;--rand:#cfd8e3}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0;background:#f7f9fc;color:#1b1b1b;line-height:1.5}
+header{background:var(--blau);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:2px 0 0;font-size:.9rem;opacity:.9}
+header a{color:#fff}
+main{max-width:980px;margin:0 auto;padding:16px}
+.karte{background:#fff;border:1px solid var(--rand);border-radius:10px;padding:16px;margin:0 0 16px}
+h2{color:var(--blau);font-size:1.15rem;margin:0 0 8px}
+label{font-weight:600;font-size:.92rem}
+input,select,button{font:inherit;padding:7px 9px;border:1px solid var(--rand);border-radius:6px}
+input[type=text],input[type=number]{min-width:0}
+button{background:var(--blau);color:#fff;border:none;cursor:pointer}
+button.sek{background:#fff;color:var(--blau);border:1px solid var(--blau)}
+button:hover{filter:brightness(1.1)}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.ok{color:var(--gruen);font-weight:700}.fehler{color:var(--rot);font-weight:700}
+.hinweis{background:var(--hell);border-left:4px solid var(--blau);padding:8px 12px;border-radius:4px;font-size:.92rem}
+.loesung{background:#f3f8f3;border-left:4px solid var(--gruen);padding:8px 12px;margin-top:8px;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--rand);padding:5px 8px;text-align:left}
+th{background:var(--hell)}
+.tag{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:10px;background:var(--hell);color:var(--blau);font-weight:700}
+.tag.lf{background:#fde7d6;color:#a14b00}
+canvas{width:100%;background:#fff;border:1px solid var(--rand);border-radius:6px}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.raster a{display:block;text-decoration:none;color:inherit}
+.raster a .karte:hover{border-color:var(--blau)}
+footer{text-align:center;color:var(--grau);font-size:.8rem;padding:16px}
+.mono{font-family:ui-monospace,Consolas,monospace}

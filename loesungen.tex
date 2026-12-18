@@ -1,0 +1,162 @@
+\input{preamble}
+\hypersetup{pdftitle={Fit in – Mathe-Abitur: Lösungen}}
+\begin{document}
+\ihead{Fit in – Mathe-Abitur · Lösungsheft}\ohead{Allgemeinbildendes Gymnasium Baden-Württemberg}\ifoot{\autor\ · Stand: Dezember 2026}\ofoot{Seite \pagemark}
+\thispagestyle{scrheadings}
+
+{\sffamily\bfseries\color{blau}\LARGE Fit in – Mathe-Abitur in Leistungs- und Basisfach}\\[2mm]
+{\sffamily\bfseries\Large Lösungsheft}\\[1mm]
+{\sffamily\small \autor}
+
+Lösungen zu den Musteraufgaben (Kap.~3), zum Probe-Teil A (Kap.~11) und zu den Teil-B-Trainingsaufgaben (Kap.~12). Gezeigt wird jeweils ein möglicher Weg; gleichwertige Wege sind gleichwertig zu bewerten. Die BE-Hinweise orientieren sich an der Systematik der Korrekturrichtlinien, ersetzen sie aber nicht.
+
+\subsection*{Musteraufgaben (Kapitel 3)}
+
+\begin{loesung}{M1}
+Produkt- und Kettenregel:
+\[ f'(x)=1\cdot e^{2x}+x\cdot 2e^{2x}=e^{2x}\,(1+2x). \]
+$f'(x)=0\iff 1+2x=0$ (da $e^{2x}>0$) $\iff x=-\tfrac12$. An dieser Stelle wechselt $f'$ das Vorzeichen von $-$ nach $+$ $\Rightarrow$ Tiefpunkt $T\!\left(-\tfrac12\,\middle|\,-\tfrac{1}{2e}\right)$.\\
+\emph{BE-Hinweis:} Ableitung 2, Nullsetzen mit Satz vom Nullprodukt 2, Nachweis der Extremstelle 1.
+\end{loesung}
+
+\begin{loesung}{M2}
+\[ \int_0^{\pi}\sin x\,\mathrm{d}x=\big[-\cos x\big]_0^{\pi}=-\cos\pi+\cos0=1+1=2. \]
+Deutung: Auf $[0;\pi]$ verläuft der Graph oberhalb der $x$-Achse; das Integral ist der Inhalt der Fläche zwischen Sinusbogen und $x$-Achse, also 2 FE.
+\end{loesung}
+
+\begin{loesung}{M3}
+$f(2)=8-12+4=0$ und $f'(x)=3x^2-6x$, $f'(2)=12-12=0$ $\Rightarrow$ der Graph berührt die $x$-Achse bei $x=2$; $x=2$ ist doppelte Nullstelle.\\
+Polynomdivision: $(x^3-3x^2+4):(x^2-4x+4)=x+1$ $\Rightarrow$ $f(x)=(x-2)^2\,(x+1)$.
+\end{loesung}
+
+\begin{loesung}{M4}
+\[ \overrightarrow{AB}=\begin{pmatrix}2\\1\\2\end{pmatrix},\quad \overrightarrow{AC}=\begin{pmatrix}2\\-2\\-1\end{pmatrix},\quad \overrightarrow{AB}\cdot\overrightarrow{AC}=4-2-2=0\ \Rightarrow\ \overrightarrow{AB}\perp\overrightarrow{AC}. \]
+$|\overrightarrow{AB}|=\sqrt9=3$, $|\overrightarrow{AC}|=\sqrt9=3$ $\Rightarrow$ $A_\triangle=\tfrac12\cdot3\cdot3=4{,}5$ FE (das Dreieck ist zudem gleichschenklig).
+\end{loesung}
+
+\begin{loesung}{M5}
+\[ P(\text{verschiedene Farben})=P(rb)+P(br)=\frac35\cdot\frac24+\frac25\cdot\frac34=\frac{6}{20}+\frac{6}{20}=\frac35. \]
+\end{loesung}
+
+\begin{loesung}{M6}
+\[ P(X=2)=\binom42\cdot0{,}5^2\cdot0{,}5^2=6\cdot\frac1{16}=\frac38. \]
+Ansatz: Bernoulli-Kette der Länge 4; es gibt $\binom42=6$ Pfade mit genau zwei Treffern, jeder hat die Wahrscheinlichkeit $\left(\tfrac12\right)^4$.
+\end{loesung}
+
+\newpage
+\subsection*{Probe-Teil A (Kapitel 11)}
+
+\begin{loesung}{P1}
+a) Kettenregel: $f'(x)=4\,(2x-1)^3\cdot2=8\,(2x-1)^3$. \hfill(2\BE)\\[1mm]
+b) $F(x)=\dfrac{(2x-1)^5}{10}+C$, denn $F'(x)=\dfrac{5\,(2x-1)^4\cdot2}{10}=(2x-1)^4$.\\
+$F\!\left(\tfrac12\right)=0+C=0\Rightarrow C=0$, also $F(x)=\dfrac{(2x-1)^5}{10}$. \hfill(3\BE)
+\end{loesung}
+
+\begin{loesung}{P2}
+Substitution $u=e^x$: $u^2-5u+6=0\iff(u-2)(u-3)=0\iff u=2\ \vee\ u=3$.\\
+Rücksubstitution: $e^x=2\Rightarrow x=\ln2$;\quad $e^x=3\Rightarrow x=\ln3$.\quad $\mathbb{L}=\{\ln2;\,\ln3\}$.
+\end{loesung}
+
+\begin{loesung}{P3}
+a) $S_1(3\,|\,0\,|\,0)$, $S_2(0\,|\,6\,|\,0)$, $S_3(0\,|\,0\,|\,3)$. \hfill(2\BE)\\[1mm]
+b) $d(O,E)=\dfrac{|2\cdot0+0+2\cdot0-6|}{\sqrt{2^2+1^2+2^2}}=\dfrac{6}{3}=2$ LE. \hfill(3\BE)
+\end{loesung}
+
+\begin{loesung}{P4}
+$X\sim B(3;\,0{,}25)$.\\
+a) $P(X=1)=3\cdot\frac14\cdot\left(\frac34\right)^2=\frac{27}{64}\approx0{,}422$. \hfill(3\BE)\\[1mm]
+b) $P(X\geq1)=1-P(X=0)=1-\left(\frac34\right)^3=1-\frac{27}{64}=\frac{37}{64}\approx0{,}578$. \hfill(2\BE)
+\end{loesung}
+
+\begin{loesung}{W1}
+Periode $\dfrac{2\pi}{b}=4\Rightarrow b=\dfrac{\pi}{2}$.\\
+$a\sin(bx)$ hat für $a>0$ den Maximalwert $a$ an den Stellen mit $bx=\frac{\pi}{2}+2k\pi$. Mit $b=\frac{\pi}{2}$ liegt bei $x=1$ tatsächlich ein Hochpunkt ($\frac\pi2\cdot1=\frac\pi2$); sein $y$-Wert ist $a\Rightarrow a=3$.\\
+Ergebnis: $f(x)=3\sin\!\left(\frac{\pi}{2}x\right)$.
+\end{loesung}
+
+\begin{loesung}{W2}
+a) $f_t'(x)=3x^2-t=0\iff x=\pm\sqrt{\tfrac t3}$; für $t>0$ zwei verschiedene Stellen. $f_t''(x)=6x$ ist an beiden Stellen $\neq0$ (negativ bei $-\sqrt{t/3}$, positiv bei $+\sqrt{t/3}$) $\Rightarrow$ genau zwei Extremstellen. \hfill(3\BE)\\[1mm]
+b) Tiefpunkt bei $x=\sqrt{t/3}$ (dort $f''>0$): $\sqrt{\tfrac t3}=2\iff\tfrac t3=4\iff t=12$. \hfill(2\BE)
+\end{loesung}
+
+\begin{loesung}{W3}
+a) $x_3$-Koordinate von $g$: $r=2\Rightarrow S(3\,|\,1\,|\,2)$. \hfill(2\BE)\\[1mm]
+b) $\vec n=\begin{pmatrix}0\\0\\1\end{pmatrix}$, $\vec u=\begin{pmatrix}1\\0\\1\end{pmatrix}$:\quad $\sin\alpha=\dfrac{|\vec n\cdot\vec u|}{|\vec n|\cdot|\vec u|}=\dfrac{1}{\sqrt2}\Rightarrow\alpha=45^\circ$. \hfill(3\BE)
+\end{loesung}
+
+\begin{loesung}{W4}
+Die Spitze liegt über dem Mittelpunkt $F(2\,|\,2\,|\,0)$ der Grundfläche; $M(2\,|\,0\,|\,0)$ ist der Mittelpunkt von $AB$.
+$\overline{MF}$ steht senkrecht auf $AB$ und liegt in der Grundfläche; $\overline{MS}$ steht wegen der Symmetrie ebenfalls senkrecht auf $AB$ und liegt in der Seitenfläche. Der Winkel zwischen den Flächen ist daher $\angle FMS$ im bei $F$ rechtwinkligen Dreieck $MFS$:
+\[ \tan\angle FMS=\frac{h}{|\overline{MF}|}=\frac h2=\tan45^\circ=1\ \Rightarrow\ h=2. \]
+Alternative über die Normalenvektoren der Grundfläche und der Seitenfläche:
+\[ \vec n_1=\begin{pmatrix}0\\0\\1\end{pmatrix},\quad \vec n_2=\overrightarrow{AB}\times\overrightarrow{AS}=\begin{pmatrix}0\\-4h\\8\end{pmatrix}\parallel\begin{pmatrix}0\\-h\\2\end{pmatrix},\qquad \cos45^\circ=\frac{2}{\sqrt{h^2+4}}\ \Rightarrow\ h^2+4=8\ \Rightarrow\ h=2. \]
+\end{loesung}
+
+\begin{loesung}{W5}
+a) $P(\text{Bus})=0{,}4\cdot0{,}5+0{,}6\cdot0{,}25=0{,}2+0{,}15=0{,}35$. \hfill(2\BE)\\[1mm]
+b) $P_{\text{Bus}}(\text{AG})=\dfrac{P(\text{AG}\cap\text{Bus})}{P(\text{Bus})}=\dfrac{0{,}2}{0{,}35}=\dfrac47\approx0{,}571$. \hfill(3\BE)
+\end{loesung}
+
+\begin{loesung}{W6}
+$n\,p=6$ und $n\,p\,(1-p)=4{,}2\ \Rightarrow\ 1-p=\dfrac{4{,}2}{6}=0{,}7\ \Rightarrow\ p=0{,}3\ \Rightarrow\ n=\dfrac{6}{0{,}3}=20$.
+\end{loesung}
+
+{\small\begin{tabularx}{\linewidth}{@{}p{2.4cm}Y@{}}\toprule
+\textbf{Score} & \textbf{Hinweis zur Einordnung}\\\midrule
+25–30\BE & Teil A sicher – Schwerpunkt auf Teil B und AFB III legen\\
+15–24\BE & solide Basis – Fehlerprotokoll auswerten, gezielt Module wiederholen\\
+unter 15\BE & Zahlenwissen (Kap.~3) und Teil-A-Trainer täglich; Lehrkraft um Förderplan bitten\\\bottomrule
+\end{tabularx}}\\[1mm]
+{\footnotesize Die Notenpunkte eines vollständigen Abiturs ergeben sich erst aus Teil A und B zusammen (Tabelle in Kapitel 1).}
+
+\newpage
+\subsection*{Teil-B-Trainingsaufgaben (Kapitel 12)}
+
+\begin{loesung}{B1 a)}
+\[ r'(t)=50\,e^{-0{,}2t}+50t\cdot(-0{,}2)\,e^{-0{,}2t}=50\,e^{-0{,}2t}\,(1-0{,}2t)=0\iff t=5. \]
+$r'$ wechselt bei $t=5$ das Vorzeichen von $+$ nach $-$ $\Rightarrow$ Maximum. $r(5)=250\,e^{-1}\approx92{,}0$ Liter pro Minute. Randwerte $r(0)=0$, $r(30)\approx3{,}7$: Das lokale Maximum ist das globale.
+\end{loesung}
+
+\begin{loesung}{B1 b)}
+\[ \int_0^{10}50t\,e^{-0{,}2t}\,\mathrm{d}t\approx742{,}5\quad\text{(WTR)}. \]
+In den ersten 10 Minuten fließen etwa 742 Liter zu. Exakt mit c): $R(10)=1250-3750\,e^{-2}\approx742{,}5$.
+\end{loesung}
+
+\begin{loesung}{B1 c)}
+$R(0)=-250\cdot5\cdot1+1250=0$ und
+\[ R'(t)=-250\,e^{-0{,}2t}+(-250)(t+5)\cdot(-0{,}2)\,e^{-0{,}2t}=e^{-0{,}2t}\,(-250+50t+250)=50t\,e^{-0{,}2t}=r(t). \]
+$R$ ist also die Stammfunktion von $r$ mit $R(0)=0$, d.\,h. $R(t)=\int_0^t r(s)\,\mathrm{d}s$ ist die bis $t$ zugeflossene Menge.
+\end{loesung}
+
+\begin{loesung}{B1 d)}
+\[ 200+R(t)=1000\iff R(t)=800\iff(t+5)\,e^{-0{,}2t}=1{,}8\ \Rightarrow\ t\approx10{,}9\quad\text{(WTR)}. \]
+Nach etwa 10,9 Minuten befinden sich 1000 Liter im Becken; da $R$ streng monoton wächst, gibt es genau einen solchen Zeitpunkt.
+\end{loesung}
+
+\begin{loesung}{B1 e)}
+Für $t\to\infty$ gilt $(t+5)\,e^{-0{,}2t}\to0$, also $R(t)\to1250$; da $r(t)>0$, wächst $R$ streng monoton, bleibt aber unter 1250.
+Der Inhalt bleibt stets unter $200+1250=1450$ Liter $<1500$ Liter $\Rightarrow$ die Aussage ist im Modell falsch.
+Zusätzlich gilt das Modell nur für $0\leq t\leq30$; dort beträgt der Inhalt höchstens $200+R(30)\approx1428$ Liter. Eine Aussage über eine „unbegrenzte Fortsetzung“ verlässt den Gültigkeitsbereich.
+\end{loesung}
+
+\begin{loesung}{B2 a)}
+Jedes Teil ist fehlerhaft oder nicht; die Fehlerwahrscheinlichkeit wird als konstant $0{,}04$ angenommen; bei großer Produktion beeinflussen sich die Teile der Stichprobe praktisch nicht (Unabhängigkeit) $\Rightarrow$ $X\sim B(200;\,0{,}04)$ als Näherungsmodell.
+\[ E(X)=200\cdot0{,}04=8,\qquad\sigma=\sqrt{200\cdot0{,}04\cdot0{,}96}\approx2{,}77. \]
+\end{loesung}
+
+\begin{loesung}{B2 b)}
+$P(X\leq5)\approx0{,}1856$;\quad $P(X\geq10)=1-P(X\leq9)\approx0{,}2808$ (WTR).
+\end{loesung}
+
+\begin{loesung}{B2 c)}
+\[ 1-0{,}96^n\geq0{,}95\iff0{,}96^n\leq0{,}05\iff n\geq\frac{\ln0{,}05}{\ln0{,}96}\approx73{,}4 \]
+(Das Ungleichheitszeichen dreht sich, da $\ln0{,}96<0$.) Es müssen mindestens 74 Teile geprüft werden.
+\end{loesung}
+
+\begin{loesung}{B2 d) – Leistungsfach}
+$H_0\colon p\leq0{,}04$, $H_1\colon p>0{,}04$; rechtsseitiger Test mit Ablehnungsbereich $\{k;\dots;200\}$.
+Gesucht ist das kleinste $k$ mit $P(X\geq k)\leq0{,}05$ für $p=0{,}04$. WTR: $P(X\geq13)\approx0{,}060>0{,}05$, $P(X\geq14)\approx0{,}031\leq0{,}05$ $\Rightarrow$ $k=14$.\\
+Entscheidungsregel: Sind mindestens 14 Teile der Stichprobe fehlerhaft, wird $H_0$ verworfen, und man geht von einer erhöhten Fehlerquote aus.\\
+Fehler 1.~Art: Der Betrieb schließt auf eine gestiegene Fehlerquote (und leitet z.\,B. teure Maßnahmen ein), obwohl sie tatsächlich höchstens 4\,\% beträgt. Seine Wahrscheinlichkeit beträgt höchstens etwa 3,1\,\%.
+\end{loesung}
+\end{document}

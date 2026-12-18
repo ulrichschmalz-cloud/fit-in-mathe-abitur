@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operatoren-Quiz · Fit in – Mathe-Abitur</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Operatoren-Quiz</h1><p><a href="index.html">← Übersicht</a> · Fit in – Mathe-Abitur · Ulrich Schmalz, StD</p></header>
+<main>
+<div class="karte"><p class="hinweis">Die Beschreibungen sind sinngemäße Kurzfassungen. Verbindlich ist die Operatorenliste des IQB für das Fach Mathematik (Link im Lehrgangs-PDF).</p>
+<div class="zeile"><button id="start">Neue Frage</button><span id="stand">0 / 0</span></div></div>
+<div class="karte"><h2 id="frage">Welcher Operator passt zur Beschreibung?</h2><div id="opts" class="zeile"></div><div id="rueck"></div></div>
+<div class="karte"><h2>Übersicht zum Nachlesen</h2><table id="tab"><tr><th>Operator</th><th>Erwartung (Kurzfassung)</th><th>AFB (typisch)</th></tr></table></div>
+</main>
+<footer>Fit in – Mathe-Abitur · Ulrich Schmalz, StD</footer>
+<script>
+const O=[
+["angeben, nennen","Ergebnis oder Sachverhalt ohne Herleitung und ohne Begründung hinschreiben.","I"],
+["beschreiben","Sachverhalt oder Verfahren in Textform mit Fachsprache wiedergeben; vollständige Sätze, keine Begründung nötig.","I–II"],
+["berechnen","Ergebnis aus einem Ansatz durch Rechenoperationen gewinnen; Rechenweg dokumentieren.","I–II"],
+["bestimmen, ermitteln","Zusammenhang oder Lösungsweg darstellen und Ergebnis formulieren; die Wahl der Mittel ist frei, sofern nicht eingeschränkt.","II–III"],
+["begründen","Sachverhalt auf Regeln, Gesetzmäßigkeiten oder kausale Zusammenhänge zurückführen.","II–III"],
+["beurteilen","Zu einem Sachverhalt ein selbstständiges Urteil unter Verwendung von Fachwissen und Fachmethoden formulieren und begründen.","III"],
+["beweisen, widerlegen","Aussage mit mathematisch exakter Argumentation bestätigen bzw. durch Gegenbeispiel oder Argument zurückweisen.","III"],
+["entscheiden","Bei Alternativen sich begründet und eindeutig auf eine Möglichkeit festlegen.","II"],
+["erläutern","Sachverhalt mit zusätzlichen Informationen und Beispielen verständlich machen.","II"],
+["interpretieren, deuten","Ergebnis einer Rechnung auf die Ausgangssituation (Sachkontext) zurückbeziehen.","II–III"],
+["skizzieren","Wesentliche Eigenschaften eines Objekts grafisch übersichtlich darstellen, ohne exakte Konstruktion.","I–II"],
+["zeichnen, grafisch darstellen","Hinreichend exakte grafische Darstellung anfertigen.","I–II"],
+["untersuchen","Sachverhalt nach bestimmten, fachlich üblichen oder vorgegebenen Kriterien bearbeiten.","II–III"],
+["vergleichen","Gemeinsamkeiten und Unterschiede nach vorgegebenen oder selbst gewählten Kriterien ermitteln und darstellen.","II–III"],
+["zeigen, nachweisen","Aussage oder Sachverhalt nach gültigen Regeln durch Rechnung oder logisches Schließen bestätigen.","II–III"],
+["herleiten","Gegenstand oder Sachverhalt aus bekannten Sachverhalten nach gültigen Regeln in einer Abfolge von Schritten entwickeln.","II–III"]];
+const tab=document.getElementById("tab");O.forEach(o=>{const tr=document.createElement("tr");tr.innerHTML=`<td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td>`;tab.appendChild(tr)});
+let n=0,ok=0;const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function frage(){const rich=O[Math.floor(Math.random()*O.length)];const alt=mix(O.filter(o=>o!==rich)).slice(0,3);
+ document.getElementById("frage").textContent="„"+rich[1]+"“";const box=document.getElementById("opts");box.innerHTML="";document.getElementById("rueck").innerHTML="";
+ mix([rich,...alt]).forEach(o=>{const b=document.createElement("button");b.className="sek";b.textContent=o[0];
+  b.onclick=()=>{n++;const t=o===rich;if(t)ok++;document.getElementById("rueck").innerHTML=t?`<p class="ok">Richtig – typischer Anforderungsbereich ${rich[2]}.</p>`:`<p class="fehler">Gesucht war „${rich[0]}“.</p>`;
+   document.getElementById("stand").textContent=`${ok} / ${n}`;box.querySelectorAll("button").forEach(x=>x.disabled=true)};box.appendChild(b)})}
+document.getElementById("start").onclick=frage;frage();
+</script>
+</body></html>

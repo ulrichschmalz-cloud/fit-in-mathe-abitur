@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funktionen-Labor · Fit in – Mathe-Abitur</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Funktionen-Labor</h1><p><a href="index.html">← Übersicht</a> · Fit in – Mathe-Abitur · Ulrich Schmalz, StD</p></header>
+<main>
+<div class="karte">
+<p class="hinweis">Erst selbst rechnen, dann hier kontrollieren. Eingabe z. B. <span class="mono">0.5x^3-3x</span>, <span class="mono">2e^(-0.5x)</span>, <span class="mono">3sin(pi/2*x)+1</span>, <span class="mono">ln(x)</span>, <span class="mono">sqrt(x)</span>. Malzeichen dürfen fehlen.</p>
+<div class="zeile"><label for="f">f(x) =</label><input type="text" id="f" value="0.25x^3-3x" style="flex:1;min-width:220px"></div>
+<div class="zeile"><label>Fenster</label> x von <input type="number" id="x1" value="-6" style="width:80px"> bis <input type="number" id="x2" value="6" style="width:80px">
+ · y von <input type="number" id="y1" value="-8" style="width:80px"> bis <input type="number" id="y2" value="8" style="width:80px"></div>
+<div class="zeile"><label><input type="checkbox" id="abl" checked> f′ zeigen</label>
+<label><input type="checkbox" id="tan"> Tangente bei x₀ =</label><input type="number" id="x0" value="1" step="0.5" style="width:80px">
+<label><input type="checkbox" id="int"> Integral von a =</label><input type="number" id="ia" value="0" step="0.5" style="width:70px"><label>bis b =</label><input type="number" id="ib" value="2" step="0.5" style="width:70px">
+<button id="los">Zeichnen</button></div>
+<div id="err" class="fehler"></div>
+</div>
+<div class="karte"><canvas id="c" width="940" height="540"></canvas>
+<p style="font-size:.85rem"><span style="color:#1f4e79">━ f</span> &nbsp; <span style="color:#d9822b">┅ f′</span> &nbsp; <span style="color:#2e7d32">━ Tangente</span> &nbsp; <span style="color:#7aa7d6">▮ Integral</span></p></div>
+<div class="karte"><h2>Ergebnisse (numerisch, auf 4 Nachkommastellen)</h2><div id="out"></div></div>
+</main>
+<footer>Fit in – Mathe-Abitur · Ulrich Schmalz, StD</footer>
+<script>
+function compile(src){
+ let s=src.replace(/\s+/g,"").replace(/,/g,".").replace(/−/g,"-").toLowerCase();
+ const re=/(sin|cos|tan|sqrt|ln|exp|abs|pi|e|x|\d+\.?\d*|\.\d+|[+\-*/^()])/g;
+ const tok=s.match(re)||[];if(tok.join("")!==s)throw new Error("Unbekanntes Zeichen oder Funktionsname.");
+ const val=t=>/^(\d|\.|x|e$|pi)/.test(t)||t===")";const startVal=t=>/^(\d|\.|x|e$|pi|sin|cos|tan|sqrt|ln|exp|abs)/.test(t)||t==="(";
+ const map={sin:"Math.sin",cos:"Math.cos",tan:"Math.tan",sqrt:"Math.sqrt",ln:"Math.log",exp:"Math.exp",abs:"Math.abs",pi:"Math.PI",e:"Math.E","^":"**"};
+ let out="",prev=null;
+ for(const t of tok){
+  if(prev!==null&&val(prev)&&startVal(t))out+="*";
+  if(t==="-"&&(prev===null||prev==="("||"+-*/".includes(prev)))out+="(-1)*";
+  else if(t==="-"&&prev==="^")out+="-";
+  else out+=(map[t]||t);
+  prev=t;}
+ const f=new Function("x","return "+out+";");f(1.234);return f;}
+const C=document.getElementById("c"),g=C.getContext("2d");
+const fmt=v=>(Math.abs(v)<5e-5?0:v).toFixed(4).replace(".",",");
+function zeichnen(){
+ const E=document.getElementById("err");E.textContent="";let f;
+ try{f=compile(document.getElementById("f").value)}catch(e){E.textContent="Eingabe nicht verstanden: "+e.message;return}
+ const x1=+x1i.value,x2=+x2i.value,y1=+y1i.value,y2=+y2i.value,W=C.width,H=C.height;
+ const X=x=>(x-x1)/(x2-x1)*W,Y=y=>H-(y-y1)/(y2-y1)*H;const h=1e-5;const d=x=>(f(x+h)-f(x-h))/(2*h);
+ g.clearRect(0,0,W,H);g.lineWidth=1;g.strokeStyle="#e3e8ef";g.font="12px system-ui";g.fillStyle="#666";
+ const st=(a,b)=>{const r=(b-a)/10;const p=Math.pow(10,Math.floor(Math.log10(r)));return [1,2,5,10].map(k=>k*p).find(k=>k>=r)};
+ const sx=st(x1,x2),sy=st(y1,y2);
+ for(let x=Math.ceil(x1/sx)*sx;x<=x2;x+=sx){g.beginPath();g.moveTo(X(x),0);g.lineTo(X(x),H);g.stroke();if(Math.abs(x)>1e-9)g.fillText(+x.toFixed(6),X(x)+2,Math.min(Math.max(Y(0)+13,13),H-3))}
+ for(let y=Math.ceil(y1/sy)*sy;y<=y2;y+=sy){g.beginPath();g.moveTo(0,Y(y));g.lineTo(W,Y(y));g.stroke();if(Math.abs(y)>1e-9)g.fillText(+y.toFixed(6),Math.min(Math.max(X(0)+3,3),W-30),Y(y)-2)}
+ g.strokeStyle="#333";g.lineWidth=1.4;g.beginPath();g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.moveTo(X(0),0);g.lineTo(X(0),H);g.stroke();
+ const out=[];
+ if(int.checked){const a=+ia.value,b=+ib.value;g.fillStyle="rgba(122,167,214,.45)";g.beginPath();g.moveTo(X(a),Y(0));
+  for(let i=0;i<=300;i++){const x=a+(b-a)*i/300;g.lineTo(X(x),Y(f(x)))}g.lineTo(X(b),Y(0));g.closePath();g.fill();
+  const N=2000;let s=f(a)+f(b);for(let i=1;i<N;i++){const x=a+(b-a)*i/N;s+=(i%2?4:2)*f(x)}const I=s*(b-a)/(3*N);
+  let A=0;for(let i=0;i<N;i++){const x=a+(b-a)*(i+.5)/N;A+=Math.abs(f(x))*(b-a)/N}
+  out.push(isFinite(I)?`<b>Integral</b> ∫ von ${fmt(a)} bis ${fmt(b)} f(x) dx ≈ ${fmt(I)} (Flächenbilanz); Fläche zwischen Graph und x-Achse ≈ ${fmt(A)}`:
+   `<b>Integral:</b> f ist an einer Intervallgrenze nicht definiert – Grenzen ändern bzw. uneigentliches Integral als Grenzwert rechnen (LF).`)}
+ const kurve=(fn,col,dash)=>{g.strokeStyle=col;g.lineWidth=2.2;g.setLineDash(dash||[]);g.beginPath();let pen=false;
+  for(let i=0;i<=W;i++){const x=x1+(x2-x1)*i/W,y=fn(x);if(!isFinite(y)||Math.abs(y)>1e6){pen=false;continue}
+   if(pen)g.lineTo(i,Y(y));else{g.moveTo(i,Y(y));pen=true}}g.stroke();g.setLineDash([])};
+ if(abl.checked)kurve(d,"#d9822b",[6,5]);kurve(f,"#1f4e79");
+ if(tan.checked){const x0=+x0i.value,m=d(x0),y0=f(x0);kurve(x=>m*(x-x0)+y0,"#2e7d32");g.fillStyle="#2e7d32";g.beginPath();g.arc(X(x0),Y(y0),4,0,7);g.fill();
+  out.push(`<b>Tangente</b> in P(${fmt(x0)} | ${fmt(y0)}): t(x) = ${fmt(m)}·x + ${fmt(y0-m*x0)}`)}
+ const nst=(fn)=>{const r=[];const N=4000;let xa=x1,ya=fn(xa);for(let i=1;i<=N;i++){const xb=x1+(x2-x1)*i/N,yb=fn(xb);
+  if(isFinite(ya)&&isFinite(yb)){if(ya===0)r.push(xa);else if(ya*yb<0){let a=xa,b=xb;for(let k=0;k<60;k++){const m=(a+b)/2;if(fn(a)*fn(m)<=0)b=m;else a=m}r.push((a+b)/2)}}xa=xb;ya=yb}
+  return r.filter((v,i,a)=>i===0||Math.abs(v-a[i-1])>1e-6)};
+ const z=nst(f);out.push(`<b>Nullstellen im Fenster:</b> ${z.length?z.map(fmt).join("; "):"keine gefunden"}`);
+ const ex=nst(d).map(x=>{const l=d(x-1e-3),r=d(x+1e-3);const art=l>0&&r<0?"Hochpunkt":l<0&&r>0?"Tiefpunkt":"Sattelstelle";return `${art} (${fmt(x)} | ${fmt(f(x))})`});
+ out.push(`<b>Extrempunkte (Vorzeichenwechsel von f′):</b> ${ex.length?ex.join("; "):"keine gefunden"}`);
+ const d2=x=>(d(x+1e-3)-d(x-1e-3))/2e-3;const wp=nst(d2).map(x=>`(${fmt(x)} | ${fmt(f(x))})`);
+ out.push(`<b>Wendepunkte (Vorzeichenwechsel von f″):</b> ${wp.length?wp.join("; "):"keine gefunden"}`);
+ out.push(`<span style="color:#666">Numerische Näherungen: Ergebnisse ersetzen nicht den rechnerischen Nachweis (z. B. f′(x) = 0 und Vorzeichenwechsel), der in der Prüfung verlangt wird.</span>`);
+ document.getElementById("out").innerHTML=out.map(s=>"<p>"+s+"</p>").join("")}
+const x1i=document.getElementById("x1"),x2i=document.getElementById("x2"),y1i=document.getElementById("y1"),y2i=document.getElementById("y2"),
+ x0i=document.getElementById("x0"),ia=document.getElementById("ia"),ib=document.getElementById("ib"),abl=document.getElementById("abl"),tan=document.getElementById("tan"),int=document.getElementById("int");
+document.getElementById("los").onclick=zeichnen;document.querySelectorAll("input").forEach(e=>e.addEventListener("change",zeichnen));zeichnen();
+</script>
+</body></html>

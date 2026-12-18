@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binomial-Labor · Fit in – Mathe-Abitur</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Binomial-Labor</h1><p><a href="index.html">← Übersicht</a> · Fit in – Mathe-Abitur · Ulrich Schmalz, StD</p></header>
+<main>
+<div class="karte"><h2>A · Verteilung und Wahrscheinlichkeiten</h2>
+<div class="zeile"><label>n =</label><input type="number" id="n" value="50" min="1" max="1000" style="width:90px"><label>p =</label><input type="text" id="p" value="0,3" style="width:80px">
+<label>von k =</label><input type="number" id="a" value="10" style="width:80px"><label>bis k =</label><input type="number" id="b" value="20" style="width:80px"><button id="go">Berechnen</button></div>
+<div id="o"></div><canvas id="c" width="940" height="300"></canvas>
+<p style="font-size:.85rem">Dunkelblau: Bereich von k = a bis b. Der Vergleich mit dem WTR (Funktionen für P(X = k) und P(X ≤ k)) ist ausdrücklich erwünscht.</p></div>
+<div class="karte"><h2>B · Einseitiger Hypothesentest <span class="tag lf">LF</span></h2>
+<div class="zeile"><label>H₀: p</label><select id="ri"><option value="le">≤</option><option value="ge">≥</option></select><input type="text" id="p0" value="0,2" style="width:80px">
+<label>n =</label><input type="number" id="nt" value="100" style="width:90px"><label>α =</label><input type="text" id="al" value="0,05" style="width:80px"><button id="gt">Entscheidungsregel</button></div>
+<div id="ot"></div></div>
+<div class="karte"><h2>C · Normalverteilung <span class="tag">BF: Anwendung</span> <span class="tag lf">LF: auch Dichtefunktion</span></h2>
+<div class="zeile"><label>μ =</label><input type="text" id="mu" value="100" style="width:80px"><label>σ =</label><input type="text" id="sg" value="15" style="width:80px">
+<label>P(</label><input type="text" id="na" value="85" style="width:80px"><label>≤ X ≤</label><input type="text" id="nb" value="115" style="width:80px"><label>)</label><button id="gn">Berechnen</button></div>
+<div id="on"></div></div>
+</main>
+<footer>Fit in – Mathe-Abitur · Ulrich Schmalz, StD</footer>
+<script>
+const $=i=>document.getElementById(i),num=s=>Number(String(s).replace(",","."));
+function lg(n){let s=0;for(let i=2;i<=n;i++)s+=Math.log(i);return s}
+function pmf(n,p){const L=[0];for(let i=1;i<=n;i++)L[i]=L[i-1]+Math.log(i);const r=[];for(let k=0;k<=n;k++){
+ if(p===0)r.push(k===0?1:0);else if(p===1)r.push(k===n?1:0);else r.push(Math.exp(L[n]-L[k]-L[n-k]+k*Math.log(p)+(n-k)*Math.log(1-p)))}return r}
+const F=x=>x.toFixed(4).replace(".",",");
+$("go").onclick=()=>{const n=Math.round(num($("n").value)),p=num($("p").value);let a=Math.round(num($("a").value)),b=Math.round(num($("b").value));
+ if(!(n>=1&&n<=1000&&p>=0&&p<=1)){$("o").innerHTML='<p class="fehler">n zwischen 1 und 1000, p zwischen 0 und 1.</p>';return}
+ a=Math.max(0,a);b=Math.min(n,b);const P=pmf(n,p);const cum=k=>P.slice(0,k+1).reduce((s,x)=>s+x,0);let ab=0;for(let k=a;k<=b;k++)ab+=P[k];
+ const mu=n*p,sd=Math.sqrt(n*p*(1-p));
+ $("o").innerHTML=`<table><tr><th>Größe</th><th>Wert</th></tr><tr><td>P(X = ${a})</td><td>${F(P[a]||0)}</td></tr><tr><td>P(X ≤ ${b})</td><td>${F(cum(b))}</td></tr>
+ <tr><td>P(${a} ≤ X ≤ ${b}) = P(X ≤ ${b}) − P(X ≤ ${a-1})</td><td>${F(ab)}</td></tr><tr><td>P(X ≥ ${a}) = 1 − P(X ≤ ${a-1})</td><td>${F(1-(a>0?cum(a-1):0))}</td></tr>
+ <tr><td>Erwartungswert μ = n·p</td><td>${F(mu)}</td></tr><tr><td>Standardabweichung σ = √(n·p·(1−p))</td><td>${F(sd)}</td></tr>
+ <tr><td>σ-Umgebung [μ − σ; μ + σ]</td><td>[${F(mu-sd)}; ${F(mu+sd)}]</td></tr></table>`;
+ const C=$("c"),g=C.getContext("2d"),W=C.width,H=C.height;g.clearRect(0,0,W,H);const lo=Math.max(0,Math.floor(mu-4.5*sd-1)),hi=Math.min(n,Math.ceil(mu+4.5*sd+1));
+ const mx=Math.max(...P.slice(lo,hi+1));const bw=(W-40)/(hi-lo+1);g.font="11px system-ui";
+ for(let k=lo;k<=hi;k++){const h=(P[k]/mx)*(H-40);g.fillStyle=(k>=a&&k<=b)?"#1f4e79":"#b9cde3";g.fillRect(30+(k-lo)*bw+1,H-20-h,Math.max(1,bw-2),h);
+  if((hi-lo)<=40||k%5===0){g.fillStyle="#444";g.fillText(k,30+(k-lo)*bw+bw/2-4,H-6)}}
+ g.strokeStyle="#333";g.beginPath();g.moveTo(30,H-20);g.lineTo(W,H-20);g.stroke();
+ g.strokeStyle="#c62828";g.setLineDash([5,4]);g.beginPath();g.moveTo(30+(mu-lo+.5)*bw,0);g.lineTo(30+(mu-lo+.5)*bw,H-20);g.stroke();g.setLineDash([]);g.fillStyle="#c62828";g.fillText("μ",30+(mu-lo+.5)*bw+3,12)};
+$("gt").onclick=()=>{const n=Math.round(num($("nt").value)),p0=num($("p0").value),al=num($("al").value),ri=$("ri").value;
+ if(!(n>=1&&n<=1000&&p0>0&&p0<1&&al>0&&al<0.5)){$("ot").innerHTML='<p class="fehler">Eingaben prüfen (n ≤ 1000, 0 < p₀ < 1, 0 < α < 0,5).</p>';return}
+ const P=pmf(n,p0);let txt;
+ if(ri==="le"){let s=0,k=n;for(;k>=0;k--){if(s+P[k]>al)break;s+=P[k]}const c=k+1;
+  txt=`H₀: p ≤ ${F(p0)} gegen H₁: p > ${F(p0)} (rechtsseitiger Test).<br>Gesucht ist das kleinste k mit P(X ≥ k) ≤ α, also 1 − P(X ≤ k − 1) ≤ ${F(al)}.<br>
+  <b>Ablehnungsbereich: {${c}; …; ${n}}</b>, tatsächliche Irrtumswahrscheinlichkeit P(X ≥ ${c}) ≈ ${F(s)}.<br>Entscheidungsregel: Ist die Anzahl der Treffer mindestens ${c}, wird H₀ verworfen.`}
+ else{let s=0,k=0;for(;k<=n;k++){if(s+P[k]>al)break;s+=P[k]}const c=k-1;
+  txt=`H₀: p ≥ ${F(p0)} gegen H₁: p < ${F(p0)} (linksseitiger Test).<br>Gesucht ist das größte k mit P(X ≤ k) ≤ α.<br>
+  <b>Ablehnungsbereich: ${c<0?"leer (Stichprobe zu klein)":"{0; …; "+c+"}"}</b>${c>=0?`, tatsächliche Irrtumswahrscheinlichkeit P(X ≤ ${c}) ≈ ${F(s)}`:""}.<br>${c>=0?`Entscheidungsregel: Ist die Anzahl der Treffer höchstens ${c}, wird H₀ verworfen.`:""}`}
+ $("ot").innerHTML='<div class="loesung">'+txt+'<br><span style="color:#666">Fehler 1. Art: H₀ wird verworfen, obwohl sie zutrifft (Wahrscheinlichkeit höchstens α). Fehler 2. Art: H₀ wird beibehalten, obwohl sie falsch ist.</span></div>'};
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+const Phi=z=>0.5*(1+erf(z/Math.SQRT2));
+$("gn").onclick=()=>{const mu=num($("mu").value),sg=num($("sg").value),a=num($("na").value),b=num($("nb").value);
+ if(!(sg>0)||!(a<=b)){$("on").innerHTML='<p class="fehler">σ > 0 und a ≤ b wählen.</p>';return}
+ const P=Phi((b-mu)/sg)-Phi((a-mu)/sg);
+ $("on").innerHTML=`<div class="loesung">P(${F(a)} ≤ X ≤ ${F(b)}) ≈ <b>${F(P)}</b><br>Als Integral: ∫ von ${F(a)} bis ${F(b)} φ(x) dx mit φ(x) = 1/(σ√(2π)) · e^(−(x−μ)²/(2σ²)). Wendestellen der Glockenkurve bei μ ± σ = ${F(mu-sg)} bzw. ${F(mu+sg)}.</div>`};
+$("go").click();$("gt").click();$("gn").click();
+</script>
+</body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vektor-Werkstatt · Fit in – Mathe-Abitur</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Vektor-Werkstatt</h1><p><a href="index.html">← Übersicht</a> · Fit in – Mathe-Abitur · Ulrich Schmalz, StD</p></header>
+<main>
+<p class="hinweis">Kontrollrechner: erst schriftlich lösen, dann vergleichen. Koordinaten durch Leerzeichen, Semikolon oder senkrechten Strich trennen, z. B. <span class="mono">1 | -2 | 3</span>.</p>
+<div class="karte"><h2>A · Lage zweier Geraden <span class="tag lf">Abstand windschiefer Geraden: LF</span></h2>
+<div class="zeile">g: x = <input id="P" value="1 | 0 | 2" size="12"> + r · <input id="u" value="1 | 1 | 0" size="12"></div>
+<div class="zeile">h: x = <input id="Q" value="0 | 3 | 1" size="12"> + s · <input id="v" value="0 | 1 | 1" size="12"></div>
+<button id="bg">Untersuchen</button><div id="og"></div></div>
+<div class="karte"><h2>B · Ebene in Koordinatenform und Punkt</h2>
+<div class="zeile">E: <input id="n" value="2 | -1 | 2" size="12"> · x = <input id="d" value="6" size="5"> &nbsp; (also n₁x₁ + n₂x₂ + n₃x₃ = d)</div>
+<div class="zeile">Punkt R = <input id="R" value="4 | 1 | 5" size="12"></div>
+<button id="be">Abstand und Lotfußpunkt</button><div id="oe"></div></div>
+<div class="karte"><h2>C · Gerade und Ebene</h2>
+<p>Nutzt die Ebene aus B und die Gerade g aus A.</p><button id="bge">Schnitt und Winkel</button><div id="oge"></div></div>
+<div class="karte"><h2>D · Ebene durch drei Punkte</h2>
+<div class="zeile">A = <input id="A1" value="1 | 0 | 0" size="11"> B = <input id="B1" value="0 | 2 | 0" size="11"> C = <input id="C1" value="0 | 0 | 3" size="11"></div>
+<button id="b3">Koordinatenform bestimmen</button><div id="o3"></div></div>
+</main>
+<footer>Fit in – Mathe-Abitur · Ulrich Schmalz, StD</footer>
+<script>
+const $=i=>document.getElementById(i);
+const V=i=>{const a=$(i).value.replace(/,/g,".").split(/[\s|;]+/).filter(Boolean).map(Number);if(a.length!==3||a.some(isNaN))throw new Error("Eingabe "+i+" prüfen");return a};
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(k,a)=>a.map(x=>k*x),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),
+ cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.sqrt(dot(a,a)),eps=1e-9;
+const f=x=>{const r=Math.round(x*1e4)/1e4;return (Math.abs(r)<1e-9?0:r).toString().replace(".",",")};const fv=a=>"("+a.map(f).join(" | ")+")";
+const deg=x=>x*180/Math.PI;
+function safe(fn,o){try{$(o).innerHTML='<div class="loesung">'+fn()+'</div>'}catch(e){$(o).innerHTML='<p class="fehler">'+e.message+'</p>'}}
+$("bg").onclick=()=>safe(()=>{const P=V("P"),u=V("u"),Q=V("Q"),v=V("v");const c=cr(u,v),w=sub(Q,P);
+ if(len(u)<eps||len(v)<eps)throw new Error("Richtungsvektor darf nicht der Nullvektor sein.");
+ if(len(c)<eps){const id=len(cr(w,u))<eps;
+  if(id)return "Richtungsvektoren kollinear und Q liegt auf g ⇒ <b>identisch</b>.";
+  const dist=len(cr(w,u))/len(u);return `Richtungsvektoren kollinear, Q liegt nicht auf g ⇒ <b>echt parallel</b>. Abstand ≈ ${f(dist)} LE.`}
+ const t=dot(w,c);
+ if(Math.abs(t)<1e-7){// schneiden: P+ru=Q+sv  -> r u - s v = w ; least squares 2x2
+  const a11=dot(u,u),a12=-dot(u,v),a22=dot(v,v),b1=dot(w,u),b2=-dot(w,v);const det=a11*a22-a12*a12;const r=(b1*a22-a12*b2)/det,s=(a11*b2-a12*b1)/det;
+  const S=add(P,mul(r,u));const phi=deg(Math.acos(Math.abs(dot(u,v))/(len(u)*len(v))));
+  return `Nicht kollinear; LGS P + r·u = Q + s·v lösbar mit r = ${f(r)}, s = ${f(s)} ⇒ <b>schneiden sich</b> in S${fv(S)}. Schnittwinkel ≈ ${f(phi)}°.`}
+ const dist=Math.abs(t)/len(c);return `Nicht kollinear, LGS unlösbar ⇒ <b>windschief</b>. Hilfsvektor n = u × v = ${fv(c)}; Abstand d = |(Q − P)·n| / |n| ≈ ${f(dist)} LE (LF).`},"og");
+$("be").onclick=()=>safe(()=>{const n=V("n"),d=+$("d").value.replace(",","."),R=V("R");const N=len(n);if(N<eps)throw new Error("Normalenvektor ist Nullvektor.");
+ const s=dot(n,R)-d;const L=sub(R,mul(s/(N*N),n));
+ return `Hesse-Abstand: d = |${f(dot(n,R))} − ${f(d)}| / ${f(N)} ≈ <b>${f(Math.abs(s)/N)}</b> LE.<br>Lotgerade l: x = ${fv(R)} + t·${fv(n)}, Einsetzen in E liefert t = ${f(-s/(N*N))}; Lotfußpunkt F${fv(L)}.<br>Spiegelpunkt R′ = R + 2t·n = ${fv(sub(R,mul(2*s/(N*N),n)))} (LF).`},"oe");
+$("bge").onclick=()=>safe(()=>{const n=V("n"),d=+$("d").value.replace(",","."),P=V("P"),u=V("u");const nu=dot(n,u);
+ if(Math.abs(nu)<eps){return Math.abs(dot(n,P)-d)<eps?"n·u = 0 und P ∈ E ⇒ g <b>liegt in</b> E.":`n·u = 0, P ∉ E ⇒ g <b>parallel</b> zu E, Abstand ≈ ${f(Math.abs(dot(n,P)-d)/len(n))} LE.`}
+ const r=(d-dot(n,P))/nu;const S=add(P,mul(r,u));const phi=deg(Math.asin(Math.abs(nu)/(len(n)*len(u))));
+ return `Einsetzen: r = ${f(r)} ⇒ Schnittpunkt S${fv(S)}. Schnittwinkel: sin α = |n·u| / (|n|·|u|) ⇒ α ≈ ${f(phi)}°.`},"oge");
+$("b3").onclick=()=>safe(()=>{const A=V("A1"),B=V("B1"),C=V("C1");const n=cr(sub(B,A),sub(C,A));if(len(n)<eps)throw new Error("Punkte liegen auf einer Geraden.");
+ let g=n.map(Math.round).every((x,i)=>Math.abs(x-n[i])<eps)?n.map(Math.round):n;const gg=(a,b)=>b?gg(b,a%b):Math.abs(a);
+ if(g.every(Number.isInteger)){const k=g.reduce((s,x)=>gg(s,x),0)||1;g=g.map(x=>x/k)}
+ return `AB × AC = ${fv(n)} ⇒ Normalenvektor (gekürzt) ${fv(g)}.<br>E: ${f(g[0])}x₁ + ${f(g[1])}x₂ + ${f(g[2])}x₃ = ${f(dot(g,A))}`},"o3");
+</script>
+</body></html>
